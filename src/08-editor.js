@@ -155,7 +155,7 @@ class SolLunaCardEditor extends HTMLElement {
         sel('default_tab', [['today', T.tab_today], ['night', T.tab_night], ['year', T.tab_year], ['sky3d', T.tab_3d]]) +
         sw('show_tabs') + sw('show_night_tab') + sw('show_year_tab') + sw('scrub'))}
       ${sec(T.display, ['show_header', 'show_status', 'show_graph', 'show_moon_in_graph', 'show_hour_bands', 'show_sun_times', 'show_moon', 'show_next_phases', 'show_position', 'show_season'].map(sw).join(''))}
-      ${sec(T.design, sel('background', [['sky', T.bg_sky], ['light', T.bg_light], ['dark', T.bg_dark], ['theme', T.bg_theme]]) +
+      ${sec(T.design, sel('background', [['sky', T.bg_sky], ['theme', T.bg_theme], ['light', T.bg_light], ['dark', T.bg_dark], ...SLC_FAMILY_OPTS.map(([v, d, e]) => [v, (this._hass?.locale?.language || 'de').startsWith('de') ? d : e])]) +
         sel('graph_size', [['small', T.gs_small], ['normal', T.gs_normal], ['large', T.gs_large]]) +
         sel('moon_orientation', [['sky', T.mo_sky], ['simple', T.mo_simple]]) + `<span></span>` +
         sw('graph_sky') + sw('show_rise_lines') + sw('stars') + sw('animations'))}

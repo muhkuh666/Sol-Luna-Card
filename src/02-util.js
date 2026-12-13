@@ -125,3 +125,15 @@ function moonSvg(cx, cy, r, k, litRot, faceRot, color, opts = {}) {
   </g>`;
 }
 
+// Farbschemata der Kartenfamilie (Freyr/Surtr): id, Deutsch, Englisch – dunkel?
+const SLC_FAMILY = { gold: true, aurora: true, ember: true, inferno: true, muspel: true, frost: false, glacier: true, midnight: true };
+const SLC_FAMILY_OPTS = [
+  ['gold', 'Gold', 'Gold'],
+  ['aurora', 'Nordlicht', 'Aurora'],
+  ['ember', 'Glut', 'Ember'],
+  ['inferno', 'Inferno', 'Inferno'],
+  ['muspel', 'Muspelheim', 'Muspelheim'],
+  ['frost', 'Frost (hell)', 'Frost (light)'],
+  ['glacier', 'Frost (blau)', 'Frost (blue)'],
+  ['midnight', 'Midnight (schlicht)', 'Midnight (minimal)']
+];

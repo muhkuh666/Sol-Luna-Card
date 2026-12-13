@@ -320,7 +320,8 @@ class SolLunaCard extends HTMLElement {
     const c = this._config;
     const { t } = this._lang();
     const F = this._fmt(D);
-    const mode = ['sky', 'theme', 'light', 'dark'].includes(c.background) ? c.background : 'sky';
+    const fam = c.background in SLC_FAMILY ? c.background : null;
+    const mode = fam ? (SLC_FAMILY[fam] ? 'dark' : 'light') : ['sky', 'theme', 'light', 'dark'].includes(c.background) ? c.background : 'sky';
     const sky = mode === 'sky';
     const [skyTop, skyBottom] = skyColors(D.sunNow.alt);
     const night = clamp((-D.sunNow.alt - 3) / 9, 0, 1);
@@ -369,7 +370,7 @@ class SolLunaCard extends HTMLElement {
 
     this.shadowRoot.innerHTML = `
       <style>${this._css()}</style>
-      <ha-card class="${mode} ${anim ? 'anim' : ''} ${compact ? 'compact' : ''}" style="
+      <ha-card class="${mode}${fam ? ` fam-${fam}` : ''} ${anim ? 'anim' : ''} ${compact ? 'compact' : ''}" style="
         --slc-sun:${esc(c.sun_color)}; --slc-moon:${esc(c.moon_color)}; --slc-golden:${esc(c.golden_color)};
         --slc-blue:${esc(c.blue_color)}; --slc-curve:${esc(c.curve_color)}; --slc-aurora:${esc(c.aurora_color)};
         ${sky ? `--slc-sky-top:${skyTop}; --slc-sky-bottom:${skyBottom};` : ''}">
@@ -819,6 +820,14 @@ class SolLunaCard extends HTMLElement {
       background:#f6f8fc; color:#1c2333; border:1px solid rgba(30,50,90,.08); }
     ha-card.dark { --slc-text:#eef1f8; --slc-sub:#9aa3b8; --slc-tile:rgba(255,255,255,.045); --slc-line:rgba(255,255,255,.09);
       background:#131722; color:#eef1f8; border:1px solid rgba(255,255,255,.05); }
+    ha-card.fam-gold { --slc-text:#fff4dc; --slc-sub:rgba(255,236,200,.62); --slc-tile:rgba(255,255,255,.045); --slc-line:rgba(255,200,120,.14); background:radial-gradient(120% 70% at 50% 0%,#3a2410 0%,#1d140c 45%,#120d09 100%); color:#fff4dc; border:1px solid rgba(255,185,56,.18); }
+    ha-card.fam-aurora { --slc-text:#e6fff8; --slc-sub:rgba(200,255,240,.6); --slc-tile:rgba(255,255,255,.045); --slc-line:rgba(120,255,220,.13); background:radial-gradient(120% 70% at 50% 0%,#0d3433 0%,#0a1a22 50%,#070d14 100%); color:#e6fff8; border:1px solid rgba(62,230,176,.2); }
+    ha-card.fam-ember { --slc-text:#ffece4; --slc-sub:rgba(255,220,205,.6); --slc-tile:rgba(255,255,255,.045); --slc-line:rgba(255,120,90,.14); background:radial-gradient(120% 70% at 50% 0%,#40120b 0%,#1e0b08 48%,#100706 100%); color:#ffece4; border:1px solid rgba(255,90,54,.2); }
+    ha-card.fam-inferno { --slc-text:#ffe8ee; --slc-sub:rgba(255,210,222,.6); --slc-tile:rgba(255,255,255,.045); --slc-line:rgba(255,90,120,.14); background:radial-gradient(120% 70% at 50% 0%,#3d0a18 0%,#1a040b 48%,#100206 100%); color:#ffe8ee; border:1px solid rgba(255,45,85,.2); }
+    ha-card.fam-muspel { --slc-text:#fff4dc; --slc-sub:rgba(255,236,200,.6); --slc-tile:rgba(255,255,255,.045); --slc-line:rgba(255,180,60,.14); background:radial-gradient(120% 70% at 50% 0%,#33220a 0%,#170f05 48%,#0b0702 100%); color:#fff4dc; border:1px solid rgba(255,122,0,.2); }
+    ha-card.fam-frost { --slc-text:#1b2a38; --slc-sub:rgba(27,42,56,.62); --slc-tile:rgba(30,50,90,.05); --slc-line:rgba(30,80,140,.12); background:linear-gradient(180deg,#ffffff 0%,#eef5fb 55%,#e3edf6 100%); color:#1b2a38; border:1px solid rgba(47,155,255,.2); }
+    ha-card.fam-glacier { --slc-text:#e6f6ff; --slc-sub:rgba(200,235,255,.6); --slc-tile:rgba(255,255,255,.045); --slc-line:rgba(80,190,255,.14); background:radial-gradient(120% 70% at 50% 0%,#0c2d47 0%,#06192a 48%,#020a12 100%); color:#e6f6ff; border:1px solid rgba(79,195,247,.2); }
+    ha-card.fam-midnight { --slc-text:#e8eaf0; --slc-sub:rgba(232,234,240,.55); --slc-tile:rgba(255,255,255,.045); --slc-line:rgba(255,255,255,.08); background:#15171c; color:#e8eaf0; border:1px solid rgba(255,255,255,.06); }
     .light .graph .horizon, .light .graph .tick { stroke:rgba(30,50,90,.35); }
     .light .graph .nowline { stroke:rgba(30,50,90,.45); }
     .light .graph .riseline { stroke:rgba(30,50,90,.25); }

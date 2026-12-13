@@ -73,7 +73,7 @@ type: custom:sol-luna-card
 title: Sonne & Mond
 layout: full               # full | compact
 default_tab: today         # today | night | year
-background: sky            # sky | light | dark | theme
+background: sky            # sky | theme | light | dark | gold | aurora | ember | inferno | muspel | frost | glacier | midnight
 graph_size: normal         # small | normal | large
 cloud_source: auto         # auto | internet | weather | off
 horizon_source: manual     # off | entity | manual
@@ -111,7 +111,7 @@ language: auto
 | `house_width`, `house_length`, `wall_height` | `10`, `12`, `6` | Hausmaße in Metern (Breite quer zum First) |
 | `wall_color`, `roof_color`, `pv_color` | – | Farben des Hauses |
 | `show_aurora`, `aurora_effect`, `aurora_source` | `true`, `true`, `auto` | Polarlicht (siehe unten) |
-| `background` | `sky` | `sky`, `light`, `dark`, `theme` |
+| `background` | `sky` | `sky`, `theme`, `light`, `dark`, `gold`, `aurora`, `ember`, `inferno`, `muspel`, `frost`, `glacier`, `midnight` |
 | `moon_orientation` | `sky` | `sky` = wie am Himmel gedreht, `simple` = links/rechts |
 | `stars`, `animations` | `true` | Sterne, Animationen |
 | `language` | `auto` | `auto`, `de`, `en`, `nl`, `fr`, `sv`, `nb`, `da` |
