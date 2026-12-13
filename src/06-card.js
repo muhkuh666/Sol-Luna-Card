@@ -320,8 +320,9 @@ class SolLunaCard extends HTMLElement {
     const c = this._config;
     const { t } = this._lang();
     const F = this._fmt(D);
-    const fam = c.background in SLC_FAMILY ? c.background : null;
-    const mode = fam ? (SLC_FAMILY[fam] ? 'dark' : 'light') : ['sky', 'theme', 'light', 'dark'].includes(c.background) ? c.background : 'sky';
+    const bgSel = c.background === 'auto' ? 'theme' : c.background;
+    const fam = bgSel in SLC_FAMILY ? bgSel : null;
+    const mode = fam ? (SLC_FAMILY[fam] ? 'dark' : 'light') : ['sky', 'theme', 'light', 'dark'].includes(bgSel) ? bgSel : 'sky';
     const sky = mode === 'sky';
     const [skyTop, skyBottom] = skyColors(D.sunNow.alt);
     const night = clamp((-D.sunNow.alt - 3) / 9, 0, 1);

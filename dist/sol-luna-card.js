@@ -5,7 +5,7 @@
 (() => {
 'use strict';
 
-const VERSION = '2.5.0';
+const VERSION = '2.5.1';
 
 /* ====================================================================== *
  *  ASTRONOMIE – Sonne, Mond (Meeus), Planeten (JPL), Finsternisse         *
@@ -1419,8 +1419,9 @@ class SolLunaCard extends HTMLElement {
     const c = this._config;
     const { t } = this._lang();
     const F = this._fmt(D);
-    const fam = c.background in SLC_FAMILY ? c.background : null;
-    const mode = fam ? (SLC_FAMILY[fam] ? 'dark' : 'light') : ['sky', 'theme', 'light', 'dark'].includes(c.background) ? c.background : 'sky';
+    const bgSel = c.background === 'auto' ? 'theme' : c.background;
+    const fam = bgSel in SLC_FAMILY ? bgSel : null;
+    const mode = fam ? (SLC_FAMILY[fam] ? 'dark' : 'light') : ['sky', 'theme', 'light', 'dark'].includes(bgSel) ? bgSel : 'sky';
     const sky = mode === 'sky';
     const [skyTop, skyBottom] = skyColors(D.sunNow.alt);
     const night = clamp((-D.sunNow.alt - 3) / 9, 0, 1);
@@ -3425,7 +3426,7 @@ const ED_STR = {
     show_moon_in_graph: 'Mondbahn in der Grafik', show_hour_bands: 'Goldene/Blaue Stunde markieren',
     show_sun_times: 'Sonnenzeiten & Tageslänge', show_moon: 'Mond-Details', show_next_phases: 'Nächste Mondphasen',
     show_position: 'Azimut & Höhe', show_season: 'Nächste Sonnenwende/Tagundnachtgleiche',
-    background: 'Hintergrund', bg_sky: 'Dynamischer Himmel', bg_theme: 'Theme-Hintergrund', bg_light: 'Hell (Light Mode)', bg_dark: 'Dunkel (Dark Mode)',
+    background: 'Hintergrund', bg_sky: 'Dynamischer Himmel', bg_theme: 'Automatisch (HA-Theme)', bg_light: 'Hell (Light Mode)', bg_dark: 'Dunkel (Dark Mode)',
     graph_size: 'Grafik-Größe', gs_small: 'Klein', gs_normal: 'Normal', gs_large: 'Groß',
     graph_sky: 'Himmelsverlauf in der Grafik (bei Theme/Hell/Dunkel)', show_rise_lines: 'Linien bei Auf-/Untergang',
     stars: 'Sterne bei Nacht', animations: 'Animationen', moon_orientation: 'Mond-Ausrichtung',
@@ -3467,7 +3468,7 @@ const ED_STR = {
     show_moon_in_graph: 'Moon path in graph', show_hour_bands: 'Highlight golden/blue hour',
     show_sun_times: 'Sun times & day length', show_moon: 'Moon details', show_next_phases: 'Next moon phases',
     show_position: 'Azimuth & elevation', show_season: 'Next solstice/equinox',
-    background: 'Background', bg_sky: 'Dynamic sky', bg_theme: 'Theme background', bg_light: 'Light mode', bg_dark: 'Dark mode',
+    background: 'Background', bg_sky: 'Dynamic sky', bg_theme: 'Automatic (HA theme)', bg_light: 'Light mode', bg_dark: 'Dark mode',
     graph_size: 'Graph size', gs_small: 'Small', gs_normal: 'Normal', gs_large: 'Large',
     graph_sky: 'Sky gradient in graph (theme/light/dark)', show_rise_lines: 'Sunrise/sunset lines',
     stars: 'Stars at night', animations: 'Animations', moon_orientation: 'Moon orientation',

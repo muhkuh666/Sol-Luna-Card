@@ -73,7 +73,7 @@ type: custom:sol-luna-card
 title: Sun & Moon
 layout: full               # full | compact
 default_tab: today         # today | night | year
-background: sky            # sky | theme | light | dark | gold | aurora | ember | inferno | muspel | frost | glacier | midnight
+background: sky            # sky | auto (= theme) | light | dark | gold | aurora | ember | inferno | muspel | frost | glacier | midnight
 graph_size: normal         # small | normal | large
 cloud_source: auto         # auto | internet | weather | off
 horizon_source: manual     # off | entity | manual
@@ -111,7 +111,7 @@ language: auto
 | `house_width`, `house_length`, `wall_height` | `10`, `12`, `6` | House size in metres (width across the ridge) |
 | `wall_color`, `roof_color`, `pv_color` | – | House colours |
 | `show_aurora`, `aurora_effect`, `aurora_source` | `true`, `true`, `auto` | Aurora (see below) |
-| `background` | `sky` | `sky`, `theme`, `light`, `dark`, `gold`, `aurora`, `ember`, `inferno`, `muspel`, `frost`, `glacier`, `midnight` |
+| `background` | `sky` | `sky`, `auto` / `theme` (HA theme), `light`, `dark`, `gold`, `aurora`, `ember`, `inferno`, `muspel`, `frost`, `glacier`, `midnight` |
 | `moon_orientation` | `sky` | `sky` = rotated as in the sky, `simple` = left/right |
 | `stars`, `animations` | `true` | Stars, animations |
 | `language` | `auto` | `auto`, `en`, `de`, `nl`, `fr`, `sv`, `nb`, `da` |
